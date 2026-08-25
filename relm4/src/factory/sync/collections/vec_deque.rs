@@ -526,6 +526,15 @@ where
     uid_counter: usize,
 }
 
+impl<C> PartialEq for FactoryVecDeque<C>
+where
+    C: FactoryComponent<Index = DynamicIndex>,
+{
+    fn eq(&self, other: &Self) -> bool {
+        self.widget == other.widget
+    }
+}
+
 impl<C> Drop for FactoryVecDeque<C>
 where
     C: FactoryComponent<Index = DynamicIndex>,
