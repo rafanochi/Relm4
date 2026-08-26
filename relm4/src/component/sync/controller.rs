@@ -45,6 +45,7 @@ pub trait ComponentController<C: Component> {
 }
 
 /// Controls the component from afar.
+#[derive(Clone)]
 pub struct Controller<C: Component> {
     /// The models and widgets maintained by the component.
     pub(super) state: StateWatcher<C>,

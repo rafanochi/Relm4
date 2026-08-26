@@ -7,6 +7,7 @@ use std::rc::Rc;
 /// Keeps track of a components model and view.
 ///
 /// Borrowing the model and view will notify the component to check for updates.
+#[derive(Clone)]
 pub struct StateWatcher<C: Component> {
     /// The models and widgets maintained by the component.
     pub(super) state: Rc<RefCell<ComponentParts<C>>>,

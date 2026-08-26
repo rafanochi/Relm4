@@ -27,7 +27,7 @@ pub(crate) fn shutdown_all() {
 
 /// A type that destroys an [`AsyncComponent`](crate::async_component::AsyncComponent)
 /// as soon as it is dropped.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub(super) struct ShutdownOnDrop {
     /// Sender used to indicate that the async component should shut down.
     shutdown_event_sender: Option<mpsc::Sender<()>>,
