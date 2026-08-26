@@ -30,3 +30,8 @@ pub struct ComponentParts<C: Component> {
     /// The widgets created for the view.
     pub widgets: C::Widgets,
 }
+impl<C: Component + PartialEq> PartialEq for ComponentParts<C> {
+    fn eq(&self, other: &Self) -> bool {
+        self.model == other.model
+    }
+}

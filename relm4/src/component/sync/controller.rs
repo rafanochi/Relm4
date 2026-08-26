@@ -56,6 +56,12 @@ pub struct Controller<C: Component> {
     pub(super) sender: Sender<C::Input>,
 }
 
+impl<C: Component + PartialEq> PartialEq for Controller<C> {
+    fn eq(&self, other: &Self) -> bool {
+        self.state == other.state
+    }
+}
+
 impl<C: Component> ComponentController<C> for Controller<C> {
     fn sender(&self) -> &Sender<C::Input> {
         &self.sender

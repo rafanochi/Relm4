@@ -14,6 +14,12 @@ pub struct StateWatcher<C: Component> {
     pub(super) shutdown_on_drop: ShutdownOnDrop,
 }
 
+impl<C: Component + PartialEq> PartialEq for StateWatcher<C> {
+    fn eq(&self, other: &Self) -> bool {
+        self.state.eq(&other.state)
+    }
+}
+
 impl<C: Component> StateWatcher<C> {
     /// Borrows the model and view of a component.
     #[must_use]
